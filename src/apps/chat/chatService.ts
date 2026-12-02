@@ -63,7 +63,7 @@ export function validateMessageInput(payload: unknown): ValidationResult {
 }
 
 /** 直近に配信した投稿IDを覚え、同じ投稿を同じインスタンスから二重配信しない */
-class DeliveredIds {
+export class DeliveredIds {
   private ids = new Set<number>();
   private order: number[] = [];
   maxId = 0;

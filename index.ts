@@ -8,6 +8,8 @@ import { requireAiDemoEnabled } from './src/apps/ai/aiMiddleware';
 import { Server as SocketIOServer } from 'socket.io';
 import { chatRouter } from './src/apps/chat/chatRouter';
 import { attachChat } from './src/apps/chat/chatService';
+import { chatV2Router } from './src/apps/chat_v2/chatV2Router';
+import { attachChatV2 } from './src/apps/chat_v2/chatV2Service';
 
 
 const app = express(); // Expressアプリケーションを作成
@@ -34,6 +36,8 @@ app.use(express.json()); // JSON API用（TODO 等）
 app.use(express.urlencoded({ extended: true })); // フォームから送信されたデータを受け取れるようにする
 // 「/chat」画面と /api/chat/*。public/chat/ フォルダがあるため、static による /chat → /chat/ リダイレクトより前に登録する
 app.use(chatRouter);
+// 「/chat/v2/」パスワード付きルームと /api/chat/v2/*（V1 とはテーブル・イベント名を分離）
+app.use(chatV2Router);
 app.use(express.static(path.join(process.cwd(), 'public'))); // CSSや画像などの静的ファイルを公開する
 app.set('view engine', 'ejs'); // テンプレートエンジンにEJSを設定
 app.set('views', path.join(process.cwd(), 'views')); // EJSファイルを保存するフォルダーを指定
@@ -136,13 +140,14 @@ const httpServer = app.listen(port, (): void => {
 });
 
 // 同じHTTPサーバーに Socket.IO を接続する（別ポートで二重に listen しない）。
-// Vercel Functions は WebSocket サーバーを常駐できないため接続しない。
-if (!process.env.VERCEL && httpServer) {
+// Vercel 上では既定で起動しない。Preview で WebSocket を試すときは CHAT_REALTIME_ON_VERCEL=true にする（要確認）。
+const realtimeEnabled = !process.env.VERCEL || process.env.CHAT_REALTIME_ON_VERCEL === 'true';
+if (realtimeEnabled && httpServer) {
   const io = new SocketIOServer(httpServer);
   const chat = attachChat(io);
+  const chatV2 = attachChatV2(io);
   const shutdown = (): void => {
-    chat
-      .stop()
+    Promise.all([chat.stop(), chatV2.stop()])
       .finally(() => {
         io.close();
         process.exit(0);
