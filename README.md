@@ -89,6 +89,22 @@ Express・TypeScriptで作成したWebサイトです。GitHubで管理し、Ver
 - 検証：`PORT=3000` と `PORT=3001` で2つ起動し `node tests/chat/socket-check.mjs`（DB にテスト投稿が保存される）
 - Vercel 上では Socket.IO を起動しない（画面は表示され、接続できない旨を案内）
 
+## チャットルーム V2（パスワード付きルーム）
+
+名前とパスワードでルームを作り、パスワードを知っている人だけで会話します。V1（`/chat`）はそのまま使えます。
+
+- 画面：`GET /chat/v2/`（TOP からリンク）
+- API：`GET /api/chat/v2/rooms`（一覧。パスワードは返さない）、`POST /api/chat/v2/rooms`（作成 201 / 入力不正 422 / 上限・同名 409）
+- Socket イベント：`v2:join`・`v2:rejoin`・`v2:leave`・`v2:send`（ack あり）、`v2:message`・`v2:revoked`（サーバーから）
+- 上限：開いている部屋は最大5、各部屋5席（1タブ＝1席）。どちらも Neon の行ロックで全インスタンス共通に判定
+- パスワード：`scrypt` のソルト付きハッシュだけを保存。同じ部屋・同じ接続元で5回失敗すると60秒入室不可
+- 再入室：切断から60秒は席を保持し、タブに保存した再入室情報でパスワードなしで戻れる
+- SQL：`sql/chat/v2/060_create_chat_v2_tables.sql`（講師の部屋終了手順は `docs/chat/v2/02_design.md` 7章）
+- コード：`src/apps/chat_v2/`、`views/chat_v2/index.ejs`、`public/chat_v2/chat.js`
+- 文書：`docs/chat/v2/`（00 要望書〜04 テスト仕様・結果）
+- 検証：`PORT=3000`・`PORT=3001` で起動し `node tests/chat_v2/socket-check.mjs`（検証用 DB 専用。開いている V2 ルームを終了してから始める）
+- Vercel：既定では Socket.IO を起動しない。Preview で試すときは `CHAT_REALTIME_ON_VERCEL=true`（要確認）
+
 ## 起動方法
 
 ```

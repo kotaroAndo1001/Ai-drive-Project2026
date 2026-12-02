@@ -15,3 +15,4 @@
 | 4 | `ai/030_create_ai_qa_logs.sql` | webapp-class / production ブランチ / neondb | テーブル作成成功（2026-11-11）。history 0件・模擬 ask 201 を確認 |
 | 5 | `ai/040_create_ai_conversations.sql` | webapp-class / production ブランチ / neondb | テーブル作成成功（2026-11-18）。A/B作成・文脈送信を確認 |
 | 6 | `chat/050_create_chat_tables.sql` | `.env` の `DATABASE_URL` の接続先（ローカルから `pg` で実行） | テーブル作成成功（2026-11-25）。`chat_rooms` に lobby/5。検証用投稿が残っている |
+| 7 | `chat/v2/060_create_chat_v2_tables.sql` | `.env` の `DATABASE_URL` の接続先（ローカルから `pg` で実行） | テーブル作成成功（2026-12-02）。`chat_v2_settings` に 5部屋・各5席。検証用ルーム・投稿が残っている |
