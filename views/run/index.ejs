@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランニング記録</title>
+  <link rel="stylesheet" href="/run/run.css">
+</head>
+<body>
+  <main class="run-app">
+    <header class="run-header">
+      <h1>ランニング記録</h1>
+      <a href="/">TOPへ戻る</a>
+    </header>
+
+    <section class="run-card">
+      <label class="run-passcode">
+        合言葉（登録・編集・削除に必要）
+        <input type="password" id="passcode" autocomplete="off" maxlength="100">
+      </label>
+      <p class="run-note">合言葉はこのページを開いている間だけ使い、保存しません。</p>
+    </section>
+
+    <section class="run-card">
+      <h2 id="form-title">記録の登録</h2>
+      <form id="run-form" novalidate>
+        <div class="run-field">
+          <label for="runDate">日付</label>
+          <input type="date" id="runDate" min="2000-01-01" required>
+          <p class="run-error" id="err-runDate"></p>
+        </div>
+        <div class="run-field">
+          <label for="distanceKm">距離（km）</label>
+          <input type="number" id="distanceKm" min="0.01" max="100" step="0.01" inputmode="decimal" required>
+          <p class="run-error" id="err-distanceKm"></p>
+        </div>
+        <div class="run-field">
+          <span class="run-label">時間</span>
+          <div class="run-time">
+            <input type="number" id="hours" min="0" max="23" step="1" inputmode="numeric" aria-label="時間（時）" placeholder="0"> 時間
+            <input type="number" id="minutes" min="0" max="59" step="1" inputmode="numeric" aria-label="時間（分）" placeholder="0"> 分
+            <input type="number" id="seconds" min="0" max="59" step="1" inputmode="numeric" aria-label="時間（秒）" placeholder="0"> 秒
+          </div>
+          <p class="run-error" id="err-durationSec"></p>
+        </div>
+        <div class="run-field">
+          <label for="memo">メモ（任意・200文字まで）</label>
+          <textarea id="memo" rows="2" maxlength="200"></textarea>
+          <p class="run-error" id="err-memo"></p>
+        </div>
+        <div class="run-actions">
+          <button type="submit" id="submit-button">登録</button>
+          <button type="button" id="cancel-button" hidden>キャンセル</button>
+        </div>
+      </form>
+      <p id="message" class="run-message" role="status"></p>
+    </section>
+
+    <section class="run-card">
+      <h2>記録一覧</h2>
+      <div id="record-list">読み込み中...</div>
+    </section>
+  </main>
+
+  <script src="/run/run.js"></script>
+</body>
+</html>
