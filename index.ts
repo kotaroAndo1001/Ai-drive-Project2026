@@ -10,6 +10,7 @@ import { chatRouter } from './src/apps/chat/chatRouter';
 import { attachChat } from './src/apps/chat/chatService';
 import { chatV2Router } from './src/apps/chat_v2/chatV2Router';
 import { attachChatV2 } from './src/apps/chat_v2/chatV2Service';
+import { runApiRouter, runPageRouter } from './src/apps/run/runRouter';
 
 
 const app = express(); // Expressアプリケーションを作成
@@ -32,12 +33,16 @@ app.use(
   requireAiDemoEnabled,
   aiRouter
 );
+// ランニング記録 API。本文は 4KiB まで（共通の express.json() より前に置く）
+app.use('/api/run', express.json({ limit: 4 * 1024 }), runApiRouter);
 app.use(express.json()); // JSON API用（TODO 等）
 app.use(express.urlencoded({ extended: true })); // フォームから送信されたデータを受け取れるようにする
 // 「/chat」画面と /api/chat/*。public/chat/ フォルダがあるため、static による /chat → /chat/ リダイレクトより前に登録する
 app.use(chatRouter);
 // 「/chat/v2/」パスワード付きルームと /api/chat/v2/*（V1 とはテーブル・イベント名を分離）
 app.use(chatV2Router);
+// 「/run」ランニング記録の画面。public/run/ があるため static より前に登録する
+app.use(runPageRouter);
 app.use(express.static(path.join(process.cwd(), 'public'))); // CSSや画像などの静的ファイルを公開する
 app.set('view engine', 'ejs'); // テンプレートエンジンにEJSを設定
 app.set('views', path.join(process.cwd(), 'views')); // EJSファイルを保存するフォルダーを指定

@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+  font-family: sans-serif;
+}
+.run-app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.run-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.run-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.run-card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+.run-passcode input {
+  display: block;
+  margin-top: 4px;
+  padding: 6px;
+  width: 260px;
+  max-width: 100%;
+}
+.run-note {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+}
+.run-field {
+  margin-bottom: 10px;
+}
+.run-field label,
+.run-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.run-field input[type='date'],
+.run-field input#distanceKm,
+.run-field textarea {
+  padding: 6px;
+  font-size: 1rem;
+}
+.run-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.run-time input {
+  width: 4em;
+  padding: 6px;
+  font-size: 1rem;
+}
+.run-error {
+  color: #b00020;
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+  min-height: 0;
+}
+.run-actions button {
+  padding: 8px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.run-message {
+  margin: 10px 0 0;
+}
+.run-message.is-error {
+  color: #b00020;
+}
+.run-message.is-ok {
+  color: #1b5e20;
+}
+.run-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.run-table th,
+.run-table td {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 6px 4px;
+  text-align: left;
+  vertical-align: top;
+}
+.run-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.run-table td.memo {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.run-table button {
+  padding: 2px 8px;
+  margin: 1px;
+  cursor: pointer;
+}

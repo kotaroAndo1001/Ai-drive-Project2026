@@ -105,6 +105,18 @@ Express・TypeScriptで作成したWebサイトです。GitHubで管理し、Ver
 - 検証：`PORT=3000`・`PORT=3001` で起動し `node tests/chat_v2/socket-check.mjs`（検証用 DB 専用。開いている V2 ルームを終了してから始める）
 - Vercel：既定では Socket.IO を起動しない。Preview で試すときは `CHAT_REALTIME_ON_VERCEL=true`（要確認）
 
+## ランニング記録
+
+走った日・距離・時間・メモを記録し、ペース（1kmあたりの時間）を自動で計算して一覧表示します。自分用（ログインなし）です。
+
+- 画面：`GET /run`（TOP からリンク）
+- API：`GET /api/run/records`（最新200件、合言葉不要）、`POST /api/run/records`（登録）、`PUT /api/run/records/:id`（編集）、`DELETE /api/run/records/:id`（削除）
+- 合言葉：登録・編集・削除にはヘッダー `X-Run-Passcode` が必要。値は環境変数 `RUN_EDIT_PASSCODE`（`.env` と Vercel に自分で設定）。未設定のときは書き込みできない
+- SQL：`sql/run/070_create_run_records.sql`（テーブル `run_records`）
+- コード：`src/apps/run/`、`views/run/index.ejs`、`public/run/`
+- 文書：`docs/run/`（01 要望書〜04 実装手順・記録）
+- 検証：`RUN_URL=http://localhost:3000 RUN_EDIT_PASSCODE=<合言葉> node tests/run/api-check.mjs`、既存機能は `BASE_URL=http://localhost:3000 node tests/run/regression-check.mjs`
+
 ## 起動方法
 
 ```
